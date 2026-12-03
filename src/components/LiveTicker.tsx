@@ -1,11 +1,13 @@
 import { Link } from "react-router-dom";
 
 const items = [
+  "v1.10.0 · Gemini 4 Hydrogen per il Ragionamento High Premium",
+  "v1.10.0 · Nuova sezione Raccolta: diario, varietà e mappa, casse e bins, destinazioni",
   "v1.9.2 · FAQ aggiornate: risposte riviste e collegamenti diretti",
   "v1.9.1 · Spesa Intelligente rivista: fabbisogno stimato dai consumi storici",
   "Magazzino · Scorte e suggerimenti di acquisto per prossima applicazione e piano campagna",
   "v1.9.0 · MelaSmart AI™ Copilot passa alla nuova generazione Google Gemini 3.x",
-  "Gemini 3.8 Flash · Ragionamento High per diagnosi e piani di trattamento complessi",
+  "Gemini 4 Hydrogen · Ragionamento High per diagnosi e piani di trattamento complessi",
   "Gemini 3.5 Flash · OCR Premium di etichette, fatture e DDT ancora più preciso",
   "Gemini 3.1 Flash-Lite · Risposte Standard ultrarapide accessibili a tutti",
 ];

@@ -53,9 +53,9 @@ const HeroSection = () => {
               <span className="text-xs text-muted-foreground hidden sm:inline">·</span>
               <span className="inline-flex items-center gap-1 text-xs font-bold text-warm-dark">
                 <Sparkles className="h-3.5 w-3.5" />
-                Gemini 3.8 Flash
+                Gemini 4 Hydrogen
               </span>
-              <span className="text-xs text-muted-foreground hidden sm:inline">· v1.9.2 · 04/11/2026</span>
+              <span className="text-xs text-muted-foreground hidden sm:inline">· v1.10.0 · 03/12/2026</span>
             </Link>
             <LiveTicker />
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 leading-tight drop-shadow-[0_2px_10px_hsl(var(--background))]">

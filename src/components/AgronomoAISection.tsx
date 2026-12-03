@@ -68,7 +68,7 @@ const AgronomoAISection = () => {
           </div>
           <div className="rounded-2xl border-2 border-primary/40 bg-primary/5 p-5 text-left shadow-card">
             <span className="text-xs font-bold uppercase text-primary">Premium · Ragionamento High</span>
-            <h3 className="mt-2 font-bold">Gemini 3.8 Flash</h3>
+            <h3 className="mt-2 font-bold">Gemini 4 Hydrogen</h3>
             <p className="mt-2 text-sm text-muted-foreground">Il motore più evoluto per piani complessi, diagnosi avanzate e consulenza agronomica di precisione.</p>
           </div>
         </div>
@@ -219,7 +219,7 @@ const AgronomoAISection = () => {
           <div className="inline-flex items-center gap-3 px-6 py-4 rounded-2xl bg-card border border-border">
             <div className="w-3 h-3 rounded-full bg-primary animate-pulse" />
             <span className="text-sm text-muted-foreground">
-              Gemini 3.1 Flash-Lite è incluso anche nella versione Free con limiti giornalieri — Gemini 3.5, Gemini 3.8 e Vision avanzata sono esclusivi Premium
+              Gemini 3.1 Flash-Lite è incluso anche nella versione Free con limiti giornalieri — Gemini 3.5, Gemini 4 Hydrogen e Vision avanzata sono esclusivi Premium
             </span>
           </div>
         </div>

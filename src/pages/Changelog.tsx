@@ -36,6 +36,17 @@ interface ChangelogEntry {
 // Queste sono le novità dell'APP MelaSmart, non della landing page
 const changelogData: ChangelogEntry[] = [
   {
+    version: "v1.10.0",
+    date: "03/12/2026",
+    changes: [
+      { type: "nuovo", description: "Gemini 4 Hydrogen sostituisce Gemini 3.8 Flash come motore esclusivo Premium della modalità Ragionamento High" },
+      { type: "nuovo", description: "Nuova sezione Raccolta con Diario giornaliero: kg, casse o bins per varietà, totale stagionale, riepilogo di oggi e totale iniziale per partire a stagione avviata" },
+      { type: "nuovo", description: "Varietà e mappa: colori per varietà e zone disegnate o copiate dai campi, anche con più gruppi di filari per la stessa varietà" },
+      { type: "nuovo", description: "Casse e bins: formati personalizzati con peso medio distinto dalla capacità nominale, pesate effettive e ricalcolo delle stime con anteprima" },
+      { type: "nuovo", description: "Destinazioni: vendite, conferimenti, trasformazioni e scarti, utilizzi futuri e disponibilità complessiva e per varietà" },
+    ],
+  },
+  {
     version: "v1.9.2",
     date: "04/11/2026",
     changes: [

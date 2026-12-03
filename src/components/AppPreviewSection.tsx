@@ -83,7 +83,7 @@ const lightboxItems: LightboxItem[] = [
     alt: "Assistente Agronomo - MelaSmart AI™ Copilot",
     title: "MelaSmart AI™ Copilot",
     description:
-      "Una nuova architettura Google Gemini 3.x con 3 livelli di intelligenza: Standard per risposte immediate, Premium per analisi approfondite e Ragionamento High con l'esclusivo Gemini 3.8 Flash.",
+      "Una nuova architettura Google Gemini 3.x con 3 livelli di intelligenza: Standard per risposte immediate, Premium per analisi approfondite e Ragionamento High con l'esclusivo Gemini 4 Hydrogen.",
   },
   {
     src: screenshotCarpocapsa,
@@ -155,7 +155,7 @@ const CopilotCard = ({ onZoom }: { onZoom: () => void }) => (
           </div>
 
           <p className="text-muted-foreground text-base leading-relaxed">
-            Una nuova architettura Google Gemini 3.x con <strong>3 livelli di intelligenza</strong>: Standard per risposte immediate, Premium per analisi approfondite e Ragionamento High con l'esclusivo <strong>Gemini 3.8 Flash</strong>. Salva e ricarica le tue domande dalla cronologia. Con Vision avanzata puoi scattare una foto e ottenere una diagnosi fitosanitaria su foglie, frutti e parassiti.
+            Una nuova architettura Google Gemini 3.x con <strong>3 livelli di intelligenza</strong>: Standard per risposte immediate, Premium per analisi approfondite e Ragionamento High con l'esclusivo <strong>Gemini 4 Hydrogen</strong>. Salva e ricarica le tue domande dalla cronologia. Con Vision avanzata puoi scattare una foto e ottenere una diagnosi fitosanitaria su foglie, frutti e parassiti.
           </p>
 
           <div className="flex flex-wrap gap-3">
@@ -169,7 +169,7 @@ const CopilotCard = ({ onZoom }: { onZoom: () => void }) => (
             </div>
             <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-primary/10 border border-primary/30">
               <Brain className="h-4 w-4 text-primary" />
-              <span className="text-sm font-bold">High · Gemini 3.8 Flash</span>
+              <span className="text-sm font-bold">High · Gemini 4 Hydrogen</span>
             </div>
             <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-secondary border border-border">
               <MessageSquare className="h-4 w-4 text-muted-foreground" />

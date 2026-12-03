@@ -27,7 +27,7 @@ const categories = [
         icon: Brain,
         name: "MelaSmart AI™ Copilot",
         subtitle: "Google Gemini 3.x",
-        description: "Un agronomo virtuale sempre al tuo fianco. Gemini 3.1 Flash-Lite offre risposte quotidiane immediate a tutti; i livelli Premium 3.5 e 3.8 aggiungono ragionamento dedicato per le decisioni tecniche più complesse."
+        description: "Un agronomo virtuale sempre al tuo fianco. Gemini 3.1 Flash-Lite offre risposte quotidiane immediate a tutti; i livelli Premium Gemini 3.5 e Gemini 4 Hydrogen aggiungono ragionamento dedicato per le decisioni tecniche più complesse."
       },
       {
         icon: Eye,

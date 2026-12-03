@@ -6,7 +6,7 @@ const features = [
   {
     icon: Brain,
     title: "AI™ Copilot Gemini 3.x",
-    desc: "20 rich./gg con MelaSmart AI™ Copilot. Accedi a Gemini 3.5 Flash per il ragionamento avanzato e all'esclusivo Gemini 3.8 Flash in modalità High per piani complessi, diagnosi fitosanitarie e consulenza agronomica di precisione.",
+    desc: "20 rich./gg con MelaSmart AI™ Copilot. Accedi a Gemini 3.5 Flash per il ragionamento avanzato e all'esclusivo Gemini 4 Hydrogen in modalità High per piani complessi, diagnosi fitosanitarie e consulenza agronomica di precisione.",
   },
   {
     icon: Map,
@@ -66,7 +66,7 @@ const PremiumSection = () => {
             Più operatività, più controllo, più intelligenza
           </p>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Premium sblocca la parte operativa completa di MelaSmart e i motori Google Gemini 3.5 e 3.8 Flash. Se usi l'app su più appezzamenti, con più macchine o vuoi sfruttare davvero AI, Vision, OCR, meteo e registro trattamenti, qui trovi tutte le funzioni senza i limiti del piano Free.
+            Premium sblocca la parte operativa completa di MelaSmart e i motori Google Gemini 3.5 Flash e Gemini 4 Hydrogen. Se usi l'app su più appezzamenti, con più macchine o vuoi sfruttare davvero AI, Vision, OCR, meteo e registro trattamenti, qui trovi tutte le funzioni senza i limiti del piano Free.
           </p>
         </div>
 

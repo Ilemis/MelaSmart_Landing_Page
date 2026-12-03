@@ -6,6 +6,7 @@ import AgronomoAISection from "@/components/AgronomoAISection";
 import AppPreviewSection from "@/components/AppPreviewSection";
 import MeteoSection from "@/components/MeteoSection";
 import PremiumSection from "@/components/PremiumSection";
+import RaccoltaSection from "@/components/RaccoltaSection";
 import Footer from "@/components/Footer";
 
 const Index = () => {
@@ -16,6 +17,7 @@ const Index = () => {
         <HeroSection />
         <PremiumSection />
         <AppPreviewSection />
+        <RaccoltaSection />
         <FarmerOriginSection />
         <ValueSection />
         <AgronomoAISection />
