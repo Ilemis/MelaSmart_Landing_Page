@@ -99,7 +99,11 @@ const features: Record<Mode, Feature[]> = {
       title: 'Un aiuto per capire etichette, miscele e sintomi.',
       description: 'Fai una domanda su un prodotto, una miscela o un sintomo. Con Premium puoi scegliere Avanzato e usare Gemini 4 Hydrogen per approfondire i dubbi più complessi.',
       bullets: ['Standard nel piano Free', 'Anche Smart e Avanzato con Premium', 'Analisi delle foto e fino a 200 domande salvate con Premium'],
-      details: 'Usa Standard per una domanda rapida, come chiarire una voce dell’etichetta. Scegli Avanzato se vuoi confrontare le indicazioni di più prodotti nella stessa domanda. Prima di trattare, verifica dosi, impieghi e restrizioni sull’etichetta ufficiale.',
+      details: [
+        'Standard è incluso nel piano Free. Usa Gemini 3.1 Flash‑Lite per risposte dirette e sintetiche.',
+        'Smart, con Premium, usa Gemini 3.5 Flash‑Lite e dedica più ragionamento alla risposta.',
+        'Avanzato, con Premium, usa Gemini 4 Hydrogen, il modello più capace dei tre, per risposte più approfondite e ragionate.',
+      ].join('\n\n'),
       image: agronomoCapture,
     },
     { label: 'Monitoraggio', icon: Bug, title: 'Osservazioni in campo,\nsempre a portata di mano.', description: 'Segui il monitoraggio della carpocapsa sul melo, registra le catture e consulta l’avanzamento dei gradi giorno.', bullets: ['Registrazione delle catture', 'Biofix e calcolo dei gradi giorno', 'Avvisi al raggiungimento delle soglie'], details: 'Il monitoraggio Carpocapsa è dedicato alla coltura Melo e segue il ciclo a generazioni. Le informazioni aiutano a organizzare le osservazioni: le decisioni di intervento richiedono sempre una valutazione delle condizioni del frutteto.', screen: 'monitoring' },
@@ -325,7 +329,7 @@ export default function PreviewHome() {
               ))}</ul>
               <details className="ms-details">
                 <summary>Tutti i dettagli <Plus size={17} aria-hidden="true" /></summary>
-                <p>{feature.details}</p>
+                <p className="whitespace-pre-line">{feature.details}</p>
               </details>
               {feature.image === mixtureCapture && (
                 <button
