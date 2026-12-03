@@ -1,7 +1,7 @@
-import { Bot, Brain, Bug, Camera, Check, ChevronRight, CloudSun, Droplets, FileScan, FlaskConical, History, Layers, Leaf, Mic, Package, Plus, Search, Send, ShoppingCart, Upload, Wind, Zap } from 'lucide-react';
+import { Bug, Check, ChevronRight, CloudSun, Droplets, FileScan, FlaskConical, Layers, Leaf, Package, Plus, Search, ShoppingCart, Wind } from 'lucide-react';
 import './PreviewAppScreens.css';
 
-export type TreatmentScreen = 'weather' | 'stock' | 'monitoring' | 'assistant';
+export type TreatmentScreen = 'weather' | 'stock' | 'monitoring';
 
 // Editorial reconstructions of the current app UI, with synthetic sample data.
 // They are deliberately static: navigation and actions belong to the real app.
@@ -10,13 +10,6 @@ export default function PreviewAppScreens({ screen }: { screen: TreatmentScreen 
     <div className="ms-screen-brand"><span><Leaf size={16} /></span><div><b>MelaSmart <small>v4.0</small></b><em>PROFESSIONAL CROP MANAGEMENT</em></div><i>Melo</i></div>
     <div className="ms-screen-workspaces"><span><FlaskConical size={12} /> Trattamenti</span><span>Raccolta</span></div>
     <div className="ms-screen-content">
-      {screen === 'assistant' && <>
-        <h4><Bot size={20}/> Assistente Agronomo</h4><p className="ms-screen-subtitle">MelaSmart AI™ Copilot</p>
-        <div className="ms-ai-levels"><span><Zap size={15}/><b>Standard</b></span><span><Brain size={15}/><b>Smart</b></span><span><Brain size={15}/><b>Avanzato</b></span></div>
-        <div className="ms-ai-input"><span>Scrivi la tua domanda…</span><Mic size={15}/></div><div className="ms-ai-actions"><span><Camera size={13}/> SCATTA</span><span><Upload size={13}/> CARICA</span><span><Send size={13}/> INVIA</span></div>
-        <p className="ms-screen-footnote">Foto opzionale: con la foto le informazioni di contesto non vengono incluse.</p><div className="ms-ai-notice">L’AI può fornire informazioni inesatte o incomplete. Verifica sempre i dati ufficiali e le prescrizioni delle etichette.</div>
-        <div className="ms-ai-history"><h4><History size={16}/> Cronologia domande</h4><span>Premium · fino a 200</span><div><small>DOMANDE SALVATE</small><b>Riapri una domanda dall’archivio <ChevronRight size={14}/></b></div></div>
-      </>}
       {screen === 'weather' && <>
         <h4><CloudSun size={19} /> Finestra di Trattamento</h4><p className="ms-screen-subtitle">3 campi selezionati · esempio di previsione</p>
         {['Oggi','Domani'].map((day,d)=><div className="ms-forecast" key={day}><div className="ms-forecast-title"><b>{day}</b><span>Delta T <strong>{d?'2,1 – 5,0':'1,2 – 4,6'} °C</strong></span></div><div className="ms-forecast-bars" aria-hidden="true">{Array.from({length:20},(_,i)=><i key={i} style={{height:`${35+Math.sin((i+1)/20*Math.PI)*60}%`,background:i<(d?5:4)||i>15?'#fbbf24':'#10b981'}}/>)}</div><div className="ms-forecast-hours"><span>06:00</span><b>Ideale: {d?'10:00–17:00':'09:00–17:00'}</b><span>20:00</span></div></div>)}
