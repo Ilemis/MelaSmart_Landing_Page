@@ -8,7 +8,7 @@ interface Stat {
 
 const stats: Stat[] = [
   { value: 66, suffix: "+", label: "Database MelaSmart" },
-  { value: 17695, label: "DB Ministeriale" },
+  { value: 17752, label: "DB Ministeriale" },
   { value: 26, label: "Ettari gestiti" },
   { value: 37, label: "Campi gestiti" },
 ];
