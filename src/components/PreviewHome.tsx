@@ -9,6 +9,7 @@ import orchard from '@/assets/hero-banner.png';
 import treatmentsImage from '@/assets/app-screens/trattamenti.webp';
 import harvestImage from '@/assets/app-screens/raccolta.webp';
 import weatherImage from '@/assets/app-screens/meteo.webp';
+import treatmentWindowImage from '@/assets/app-screens/finestra-trattamento.webp';
 import agronomoImage from '@/assets/app-screens/agronomo-ai.webp';
 import mixtureImage from '@/assets/app-screens/miscela.webp';
 import fieldModeImage from '@/assets/app-screens/modalita-campo.webp';
@@ -69,6 +70,15 @@ const fieldModePreview = {
     width: 761,
     height: 1536,
     alt: 'Modalità Campo con velocità GPS, confronto con la velocità impostata e checklist per botte piena e ultima carica',
+  },
+} satisfies Preview;
+const treatmentWindowPreview = {
+  label: 'Finestra di Trattamento',
+  image: {
+    src: treatmentWindowImage,
+    width: 952,
+    height: 542,
+    alt: 'Finestra di Trattamento con colonne verdi, gialle e rosse per fascia oraria, Delta T e rischio di evaporazione',
   },
 } satisfies Preview;
 
@@ -170,6 +180,8 @@ export default function PreviewHome() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [zoom, setZoom] = useState<Preview | null>(null);
   const feature = features[mode][active];
+  const showsTreatmentWindow = feature.image === weatherCapture;
+  const spotlight = showsTreatmentWindow ? treatmentWindowPreview : fieldModePreview;
   const harvestMode = mode === 'harvest';
   const phoneFeature = harvestMode ? 'Destinazioni' : 'Meteo';
   const phoneCapture = harvestMode ? harvestCapture : treatmentsCapture;
@@ -331,16 +343,18 @@ export default function PreviewHome() {
                 <summary>Tutti i dettagli <Plus size={17} aria-hidden="true" /></summary>
                 <p className="whitespace-pre-line">{feature.details}</p>
               </details>
-              {feature.image === mixtureCapture && (
+              {(feature.image === mixtureCapture || showsTreatmentWindow) && (
                 <button
                   type="button"
                   className="ms-field-link"
+                  aria-controls="ms-treatment-spotlight"
                   onClick={() => {
-                    jump('ms-field-mode');
-                    document.getElementById('ms-field-mode-title')?.focus({ preventScroll: true });
+                    jump('ms-treatment-spotlight');
+                    document.getElementById('ms-treatment-spotlight-title')?.focus({ preventScroll: true });
                   }}
                 >
-                  Scopri la Modalità Campo <ArrowDown size={17} aria-hidden="true" />
+                  {showsTreatmentWindow ? 'Scopri la Finestra di Trattamento' : 'Scopri la Modalità Campo'}
+                  <ArrowDown size={17} aria-hidden="true" />
                 </button>
               )}
               {mode === 'harvest' && (
@@ -371,31 +385,50 @@ export default function PreviewHome() {
           </div>
         </div>
       </section>
-      <section id="ms-field-mode" className="ms-field-mode ms-shell" aria-labelledby="ms-field-mode-title">
+      <section
+        id="ms-treatment-spotlight"
+        className="ms-field-mode ms-shell"
+        data-spotlight={showsTreatmentWindow ? 'treatment-window' : 'field-mode'}
+        aria-labelledby="ms-treatment-spotlight-title"
+      >
         <div className="ms-field-copy">
-          <h2 id="ms-field-mode-title" tabIndex={-1}>Modalità Campo</h2>
-          <p>Con il tablet o lo smartphone sul supporto in cabina, confronti a colpo d’occhio la velocità GPS con quella impostata per il trattamento.</p>
-          <dl className="ms-field-functions">
-            <div>
-              <dt><Gauge size={20} aria-hidden="true" /> Velocità sotto controllo</dt>
-              <dd>La barra e il colore segnalano se vai troppo piano o troppo forte. Puoi attivare l’avviso sonoro e la modalità notturna.</dd>
-            </div>
-            <div>
-              <dt><ListChecks size={20} aria-hidden="true" /> Una lista per ogni carica</dt>
-              <dd>Consulta le quantità per la botte piena e per l’ultima carica parziale, quando serve. Spunta i prodotti via via che li aggiungi.</dd>
-            </div>
-          </dl>
-          <p className="ms-field-launch">Prima di partire, apri <strong>Avvia Modalità Campo</strong> da <strong>Strategia Miscela</strong> e consenti l’accesso alla posizione.</p>
+          <h2 id="ms-treatment-spotlight-title" tabIndex={-1}>{spotlight.label}</h2>
+          {showsTreatmentWindow ? (
+            <>
+              <p>Con Premium puoi confrontare le fasce orarie più favorevoli per i tuoi campi. I colori distinguono le condizioni ottimali, quelle che richiedono attenzione e le ore in cui è meglio rimandare.</p>
+              <dl className="ms-field-functions">
+                <div>
+                  <dt><CloudSun size={20} aria-hidden="true" /> Il motivo dietro ogni colore</dt>
+                  <dd>Nell’app, passa il mouse su una colonna o toccala sullo smartphone. Si apre un riquadro con temperatura, Delta T, pioggia, vento e una spiegazione delle condizioni favorevoli o dei rischi per quella fascia.</dd>
+                </div>
+              </dl>
+            </>
+          ) : (
+            <>
+              <p>Con il tablet o lo smartphone sul supporto in cabina, confronti a colpo d’occhio la velocità GPS con quella impostata per il trattamento.</p>
+              <dl className="ms-field-functions">
+                <div>
+                  <dt><Gauge size={20} aria-hidden="true" /> Velocità sotto controllo</dt>
+                  <dd>La barra e il colore segnalano se vai troppo piano o troppo forte. Puoi attivare l’avviso sonoro e la modalità notturna.</dd>
+                </div>
+                <div>
+                  <dt><ListChecks size={20} aria-hidden="true" /> Una lista per ogni carica</dt>
+                  <dd>Consulta le quantità per la botte piena e per l’ultima carica parziale, quando serve. Spunta i prodotti via via che li aggiungi.</dd>
+                </div>
+              </dl>
+              <p className="ms-field-launch">Prima di partire, apri <strong>Avvia Modalità Campo</strong> da <strong>Strategia Miscela</strong> e consenti l’accesso alla posizione.</p>
+            </>
+          )}
         </div>
         <figure className="ms-field-visual">
-          <CaptureImage capture={fieldModePreview.image} className="ms-field-screen" />
+          <CaptureImage capture={spotlight.image} className="ms-field-screen" />
           <figcaption className="ms-preview-caption">
             <span>Schermata dell’app</span>
             <button
               type="button"
-              aria-label="Ingrandisci anteprima: Modalità Campo"
+              aria-label={`Ingrandisci anteprima: ${spotlight.label}`}
               aria-haspopup="dialog"
-              onClick={event => openPreview(fieldModePreview, event.currentTarget)}
+              onClick={event => openPreview(spotlight, event.currentTarget)}
             >
               <Maximize2 size={14} aria-hidden="true" /> Ingrandisci
             </button>
